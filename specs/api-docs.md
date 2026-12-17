@@ -18,7 +18,7 @@ Anyone can read what the Mediateka API does and try it from a browser page. The 
 
 - `docs/openapi.yaml` describes the fields, limits, responses and errors of all 9 endpoints as they work today.
 - Its text is in English.
-- It is available as a file in the repository. The server has no separate address for it; the page is the only way to see it over HTTP.
+- It is available as a file in the repository. The server has no separate address for it; the page is the only way to see it over HTTP. The page gets the description inside its own script.
 
 ### Keeping it current
 
@@ -29,6 +29,10 @@ Anyone can read what the Mediateka API does and try it from a browser page. The 
 
 - `PRD.md` describes the page and lists it as an exception to the rule that everything except registration, login and logout requires a session.
 - `README.md` has a short section with the address of the page.
+
+### Installation
+
+- The Swagger UI package sends no telemetry during `npm install`: `package.json` turns off the analytics script that comes with it.
 
 ### Checks
 
@@ -44,6 +48,9 @@ Anyone can read what the Mediateka API does and try it from a browser page. The 
 - **`docs/openapi.yaml` is missing or damaged:** `/docs` returns 503. The server still starts, and all API endpoints keep working.
 - **No internet access:** the page does not have to work.
 - **The page itself:** `/docs` is not part of the API. The description leaves it out, and the endpoint check accepts that.
+- **Other addresses under `/docs`:** an unknown address, or a method other than `GET`, gets the usual 404 of the API, not the page.
+- **The package's own page:** the Swagger UI package contains a page with a demo of another API. `/docs/index.html` redirects to `/docs/`, and the settings of that demo give 404.
+- **Change in `docs/openapi.yaml`:** the server reads the file once, at startup. The page shows the change after a restart.
 
 ## Out of scope
 

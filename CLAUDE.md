@@ -4,6 +4,7 @@
 
 - `PRD.md`: product scope, business rules and open product questions. Read it before you add or change a feature, an endpoint, a validation rule or the data model. If the task depends on an open question there, ask the user.
 - `ROADMAP.md`: read it when you choose or plan the next task.
+- `docs/openapi.yaml`: the API description that `/docs` shows. A change to an endpoint includes an update of this file: paths, fields, limits and response codes. `npm test` compares only the set of endpoints (method and path), so check the rest yourself.
 - `specs/`: feature specifications. Read the feature's spec before you plan, implement or change that feature.
 
 ## Reuse before you write

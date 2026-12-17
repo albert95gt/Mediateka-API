@@ -43,6 +43,12 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+Open `http://localhost:3000/docs` in a browser. The page describes all endpoints and can send requests to the server: log in there with `POST /auth/login`, then run the other requests. The requests are real, so they change and delete data.
+
+The page shows `docs/openapi.yaml`. After a change in this file, restart the server.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:

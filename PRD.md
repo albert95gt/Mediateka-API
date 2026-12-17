@@ -11,6 +11,7 @@ Each user is one person who keeps their own list. Users do not see each other's 
 - **Account:** register, log in, log out, get the current user. Registration also logs the user in.
 - **Media list:** add, view, change and delete items.
 - **Browsing:** the list is paginated, newest items first, with an optional filter by status.
+- **API documentation:** the page `/docs` describes all endpoints and sends real requests to the server that serves it. It opens without a session, in every environment. It gives no access to data: a protected endpoint still needs a session.
 
 Each item has a title, a type (`book`, `movie`, `series`, `game`), a status (`planned`, `in_progress`, `completed`), an optional rating and a completion date.
 
@@ -18,7 +19,7 @@ Each item has a title, a type (`book`, `movie`, `series`, `game`), a status (`pl
 
 ### Access
 
-- Everything except registration, login and logout requires a session.
+- Everything except registration, login, logout and the documentation page `/docs` requires a session.
 - An item of another user looks the same as an item that does not exist: 404.
 - An email belongs to one account. Letter case does not matter.
 - A password has at least 8 characters.

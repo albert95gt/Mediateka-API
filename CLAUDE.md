@@ -12,7 +12,7 @@
 Schemas:
 
 - Media fields: `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema` in `src/media/media.schema.ts`. `titleSchema` is private there; export it when another file needs it.
-- Media requests: `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (status filter, `sort`, `page`, `perPage`), `mediaIdParamsSchema` in the same file. Add new list parameters to `listMediaQuerySchema`, and new sort orders to `mediaSortSchema`.
+- Media requests: `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` (`type` and `status` filters, `sort`, `page`, `perPage`), `mediaIdParamsSchema` in the same file. Add new list parameters to `listMediaQuerySchema`, and new sort orders to `mediaSortSchema`.
 - Auth requests: `registerSchema`, `loginSchema` in `src/auth/auth.schema.ts`. Its private `emailSchema` lowercases the email; use it for every email input.
 - Input types: use the `z.infer` types exported next to the schemas.
 

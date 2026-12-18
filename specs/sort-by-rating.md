@@ -44,6 +44,8 @@ Terms used below:
 
 - `PRD.md` lists the sort by rating under the Browsing feature.
 - Open question 5 in `PRD.md` no longer mentions the sort by rating. Search by title and other sort orders stay open there.
+- The List section of the business rules in `PRD.md` states the order rules: unrated items last, equal ratings newest first, equal dates by the higher `id` first.
+- The "Reuse before you write" section of `CLAUDE.md` lists `sort` among the parameters of `listMediaQuerySchema` and says that new sort orders go into `mediaSortSchema`.
 
 ### Checks
 
@@ -66,6 +68,9 @@ Terms used below:
 - 400 for unknown query parameters.
 - Changes to the rating rules: which items have a rating, and whether a user can remove it. These are open questions 3 and 4 in `PRD.md`.
 - The filter by type. It is a separate task in `ROADMAP.md`.
+- A clearer 400 message for a repeated `sort` parameter, such as `?sort=rating&sort=rating`. Today it gets the usual "Invalid option" message, the same as a repeated `status`.
+- Reading the items and their count in one transaction. The list already reads them separately, so the totals can differ from the items if the data changes between the two reads.
+- A database index for the sort by rating. There is no confirmed performance problem.
 
 ## Open questions
 

@@ -165,7 +165,8 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns one page of the items of the current user, newest first.
+        Returns one page of the items of the current user, newest first, or sorted by rating with `sort`.
+        The status filter selects the items first, then the sort orders them, then the result is split into pages.
         Unknown query parameters are ignored. An invalid value of a parameter below gets 400.
       parameters:
         - name: status
@@ -173,6 +174,19 @@ paths:
           description: Return only items with this status. Without it, items with any status are returned.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Sort by rating. Without it, items are returned newest first, by the date they were added.
+            - `rating_desc`: highest rating first.
+            - `rating_asc`: lowest rating first.
+            - `rating`: the same as `rating_desc`.
+
+            Items without a rating come after all rated items, in both directions.
+            Items with the same rating are ordered newest first, by the date they were added; items with the same date, by the higher `id` first.
+          schema:
+            type: string
+            enum: [rating, rating_desc, rating_asc]
         - name: page
           in: query
           description: Page number. A page after the last one has an empty `items` array.
@@ -202,11 +216,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ValidationError"
-              example:
-                message: "perPage: Too big: expected number to be <=100"
-                errors:
-                  perPage:
-                    - "Too big: expected number to be <=100"
+              examples:
+                perPage:
+                  summary: perPage is too big
+                  value:
+                    message: "perPage: Too big: expected number to be <=100"
+                    errors:
+                      perPage:
+                        - "Too big: expected number to be <=100"
+                sort:
+                  summary: Invalid sort value
+                  value:
+                    message: 'sort: Invalid option: expected one of "rating"|"rating_desc"|"rating_asc"'
+                    errors:
+                      sort:
+                        - 'Invalid option: expected one of "rating"|"rating_desc"|"rating_asc"'
         "401":
           $ref: "#/components/responses/Unauthorized"
         "500":
